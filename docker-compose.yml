@@ -17,9 +17,9 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
-  # -------------------------
-  # AIRFLOW INIT (IMPORTANT)
-  # -------------------------
+
+  # AIRFLOW INIT 
+  
   airflow-init:
     image: apache/airflow:2.8.1
     depends_on:
@@ -43,9 +43,9 @@ services:
         --email admin@admin.com
       "
 
-  # -------------------------
+
   # AIRFLOW WEB
-  # -------------------------
+
   airflow-webserver:
     image: apache/airflow:2.8.1
     container_name: airflow-webserver
@@ -62,9 +62,9 @@ services:
       - ./data_lake:/opt/airflow/data_lake 
     command: webserver
 
-  # -------------------------
+  
   # AIRFLOW SCHEDULER
-  # -------------------------
+  
   airflow-scheduler:
     image: apache/airflow:2.8.1
     container_name: airflow-scheduler
